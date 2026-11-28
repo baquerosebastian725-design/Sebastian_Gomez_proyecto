@@ -1,0 +1,23 @@
+*{
+    margin: auto;
+    height: auto;
+    width: 100%;
+    background-color: azure;
+
+}
+
+
+h1{
+    color: blue;
+    background-color: bisque;
+    text-align: center;
+
+}
+
+p{
+    color: floralwhite;
+    height: auto;
+    margin: auto;
+}
+
+

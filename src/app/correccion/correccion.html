@@ -1,0 +1,55 @@
+<div class="contenedor">
+  <h1>Inscripciones a actividades recreativas</h1>
+  <h2>Registrar participantes</h2>
+
+  <!-- Formulario de inscripción -->
+  <div class="Formulario">
+    <label for="nombre">Nombre:</label>
+    <input id="nombre" type="text" placeholder="Nombre" [(ngModel)]="nombre">
+
+    <label for="edad">Edad del participante:</label>
+    <input id="edad" type="number" placeholder="Ingrese edad" min="1" max="50" [(ngModel)]="edad">
+
+    <label for="actividad">Actividad recreativa:</label>
+    <select id="actividad" [(ngModel)]="actividad">
+      <option value="">Seleccione una actividad recreativa</option>
+      <option value="Futbol">Fútbol</option>
+      <option value="Baloncesto">Baloncesto</option>
+      <option value="Natacion">Natación</option>
+      <option value="Atletismo">Atletismo</option>
+    </select>
+
+    <button (click)="registrar()">Registrar participante</button>
+
+    @if (mensaje !== '') {
+      <p>{{ mensaje }}</p>
+    }
+  </div>
+
+  <h2>Participantes</h2>
+
+  @for (p of participantes; track p.id) {
+    <div class="participante">
+      <h3>{{ p.nombre }}</h3>
+      <p>Edad: {{ p.edad }}</p>
+      <p>Actividad: {{ p.actividad }}</p>
+
+      @if (p.edad >= 18) {
+        <p>Mayor de edad</p>
+      } @else {
+        <p>Menor de edad</p>
+      }
+
+      <button (click)="eliminar(p.id)">Eliminar Registro</button>
+    </div>
+  }@empty{
+    <p>No hay ni monda</p>
+  }
+
+  <div class="Resumen">
+    <h2>Resumen de Inscripciones</h2>
+    <p>Total de Participantes:{{TotalParticipantes}}</p>
+    <p>Mayores de Edad:{{TotalMayores}}</p>
+    <p>Menores de Edad:{{TotalMenores}}</p>
+  </div>
+</div>

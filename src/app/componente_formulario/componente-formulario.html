@@ -1,0 +1,14 @@
+<h1>CENTRO DE BIOTECNOLOGIA AGROPECUARIA</h1>
+
+<p>Bienvenido al formulario de registro de actividades.Complete la información a continuación:</p>
+<p>Nombre: <input type="text" [(ngModel)]="nombre">{{nombre}}</p>
+<p>Edad: <input type="number" [(ngModel)]="edad">{{edad}}</p>
+<p>Actividad: <select [(ngModel)]="actividad">
+  <option value="Actividad 1">Futbol</option>
+  <option value="Actividad 2">Baloncesto</option>
+  <option value="Actividad 3">Natacion</option>
+  <option value="Actividad 4">Atletismo</option>
+</select></p>
+<p>Estado: <input type="text" [(ngModel)]="estado">{{estado}}</p>
+
+<button (click)="limpiarFormulario()">Limpiar</button>
